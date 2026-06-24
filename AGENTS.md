@@ -1,5 +1,7 @@
-<!-- BEGIN:nextjs-agent-rules -->
-# This is NOT the Next.js you know
+# AGENTS
 
-This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
-<!-- END:nextjs-agent-rules -->
+Toda la guía del proyecto está en **`CLAUDE.md`** (raíz). Léelo antes de tocar código.
+
+Nota: este proyecto usa **Next.js 16.2.7 estable** con App Router estándar (versión fijada
+a propósito en `package.json`). No es una preview; las convenciones del App Router son las
+habituales. El binario SWC `@next/swc-darwin-arm64` ya está instalado.
