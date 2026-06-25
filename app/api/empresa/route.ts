@@ -7,7 +7,7 @@ export const runtime = "nodejs";
 export async function GET(req: Request) {
   const email = new URL(req.url).searchParams.get("email");
   if (!email) return NextResponse.json({ error: "Falta email." }, { status: 400 });
-  return NextResponse.json({ empresa: getEmpresa(email) });
+  return NextResponse.json({ empresa: await getEmpresa(email) });
 }
 
 export async function PUT(req: Request) {
@@ -22,7 +22,7 @@ export async function PUT(req: Request) {
     return NextResponse.json({ error: "Falta email o empresa." }, { status: 400 });
   }
   try {
-    saveEmpresa(email, empresa);
+    await saveEmpresa(email, empresa);
   } catch {
     return NextResponse.json({ error: "No se pudo guardar la empresa." }, { status: 500 });
   }

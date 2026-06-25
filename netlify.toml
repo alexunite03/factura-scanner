@@ -1,0 +1,8 @@
+# Configuración de Netlify para la WebApp (Next.js 16 + App Router).
+# El runtime de Next se autodetecta; aquí solo fijamos la versión de Node.
+
+[build]
+  command = "npm run build"
+
+[build.environment]
+  NODE_VERSION = "22"

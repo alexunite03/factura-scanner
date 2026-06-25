@@ -8,7 +8,7 @@ export const runtime = "nodejs";
 export async function GET(req: Request) {
   const email = new URL(req.url).searchParams.get("email");
   if (!email) return NextResponse.json({ error: "Falta email." }, { status: 400 });
-  return NextResponse.json({ facturas: listFacturas(email) });
+  return NextResponse.json({ facturas: await listFacturas(email) });
 }
 
 // Acepta JSON ({ email, invoice }) o multipart/form-data con el documento
@@ -59,7 +59,7 @@ export async function POST(req: Request) {
         archivoNombre: archivo.name || null,
       };
     }
-    insertFactura(email, invoice);
+    await insertFactura(email, invoice);
   } catch {
     return NextResponse.json({ error: "No se pudo guardar la factura." }, { status: 500 });
   }

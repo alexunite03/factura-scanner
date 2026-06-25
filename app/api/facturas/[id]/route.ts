@@ -10,6 +10,6 @@ export async function DELETE(
   const { id } = await params;
   const email = new URL(req.url).searchParams.get("email");
   if (!email) return NextResponse.json({ error: "Falta email." }, { status: 400 });
-  deleteFactura(email, id);
+  await deleteFactura(email, id);
   return NextResponse.json({ ok: true });
 }

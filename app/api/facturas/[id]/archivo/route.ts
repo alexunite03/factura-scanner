@@ -15,7 +15,7 @@ export async function GET(
   const email = new URL(req.url).searchParams.get("email");
   if (!email) return NextResponse.json({ error: "Falta email." }, { status: 400 });
 
-  const found = getFacturaById(id);
+  const found = await getFacturaById(id);
   if (!found) return NextResponse.json({ error: "Factura no encontrada." }, { status: 404 });
 
   const esDueno = found.email.toLowerCase() === email.toLowerCase();

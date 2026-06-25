@@ -6,5 +6,5 @@ export const runtime = "nodejs";
 export async function GET(req: Request) {
   const email = new URL(req.url).searchParams.get("email");
   if (!email) return NextResponse.json({ error: "Falta email." }, { status: 400 });
-  return NextResponse.json({ stats: getStats(email) });
+  return NextResponse.json({ stats: await getStats(email) });
 }

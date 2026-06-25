@@ -10,7 +10,7 @@ export async function GET(req: Request) {
   if (!isAdmin(email)) {
     return NextResponse.json({ error: "Solo el gestor puede acceder." }, { status: 403 });
   }
-  return NextResponse.json({ facturas: listAllFacturas() });
+  return NextResponse.json({ facturas: await listAllFacturas() });
 }
 
 // Marca o desmarca una factura como verificada por el gestor.
@@ -33,7 +33,7 @@ export async function PATCH(req: Request) {
   if (!id || typeof verificada !== "boolean") {
     return NextResponse.json({ error: "Falta id o verificada." }, { status: 400 });
   }
-  const invoice = setVerificada(id, email!, verificada);
+  const invoice = await setVerificada(id, email!, verificada);
   if (!invoice) {
     return NextResponse.json({ error: "Factura no encontrada." }, { status: 404 });
   }
