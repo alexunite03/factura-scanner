@@ -6,3 +6,7 @@
 
 [build.environment]
   NODE_VERSION = "22"
+  # AI_MODEL es un nombre de modelo público y ADMIN_EMAILS un email de demo: no
+  # son credenciales. Se excluyen del escáner de secretos (que SÍ sigue
+  # protegiendo GROQ_API_KEY y TURSO_AUTH_TOKEN/TURSO_DATABASE_URL).
+  SECRETS_SCAN_OMIT_KEYS = "AI_MODEL,ADMIN_EMAILS"
